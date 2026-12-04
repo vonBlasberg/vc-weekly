@@ -1,0 +1,11 @@
+# Only the published files in docs/ are ever committed.
+/docs/*
+!/docs/feed.xml
+!/docs/index.html
+!/docs/briefs/
+!/docs/finished/
+!/docs/.last30days-library-id
+!/docs/.nojekyll
+/docs/finished/.capture.lock
+__pycache__/
+*.pyc
