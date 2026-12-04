@@ -1,0 +1,1 @@
+# One version per line. tools/update_skill.sh never adopts these; tools/rollback_skill.sh adds a version here after a failed run.

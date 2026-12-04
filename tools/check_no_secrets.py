@@ -3,8 +3,12 @@
 
 Checks the staged content of every file against the values of the run's
 key variables (and any variable whose name ends in _KEY, _TOKEN, _SECRET or
-_PASSWORD), plus common key shapes. On a hit it unstages everything and
-prints the variable name and file, never the value.
+_PASSWORD). Unless --values-only is given, it also rejects common key shapes.
+On a hit it unstages everything and prints the variable name and file,
+never the value.
+
+--values-only is for skill updates: upstream code contains placeholder
+strings that look like keys, but it can never contain this run's values.
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ def staged_files() -> list[bytes]:
 
 
 def main() -> int:
+    values_only = "--values-only" in sys.argv[1:]
     secrets = secret_values()
     files = staged_files()
     hits = []
@@ -41,7 +46,7 @@ def main() -> int:
         for var, value in secrets.items():
             if value in blob:
                 hits.append((name.decode(errors="replace"), f"value of {var}"))
-        if KEY_SHAPES.search(blob):
+        if not values_only and KEY_SHAPES.search(blob):
             hits.append((name.decode(errors="replace"), "a key-shaped string"))
     if hits:
         for path, what in hits:

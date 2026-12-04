@@ -1,0 +1,6 @@
+{
+  "slug": "venture-capital",
+  "request": "venture capital --deep --days 7",
+  "scope": "An overview of what happened in venture capital this week, worldwide: the largest funding rounds, new funds raised by investors, exits and IPOs, notable investor and firm news, and policy that affects startup funding.",
+  "feed_title": "VC weekly: what happened in venture capital"
+}
